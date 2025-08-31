@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>역방향 회전 테스트</title>
+    <style>
+        body {
+            background: black;
+            color: white;
+        }
+
+        img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="info"></div>
+    <img id="cube"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2048px-React-icon.svg.png">
+
+    <script>
+        const cube = document.getElementById("cube");
+        const info = document.getElementById("info");
+
+        window.addEventListener("deviceorientation", (e) => {
+            const gamma = Math.abs(e.gamma);
+
+            // 화면 가로 크기 / 이미지 크기
+            const maxScale = window.innerWidth / cube.width;
+
+            // gamma=0 → 1, gamma=180 → maxScale
+            const scale = 1 + (gamma / 180) * (maxScale - 1);
+
+            info.innerHTML = `alpha: ${e.alpha?.toFixed(1)}<br>beta: ${e.beta}<br>gamma: ${e.gamma}`;
+            cube.style.transform = `translate(-50%, -50%) scaleX(${scale})`;
+        });
+    </script>
+
+</body>
+
+</html>
